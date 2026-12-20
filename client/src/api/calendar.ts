@@ -16,5 +16,5 @@ export interface CalendarSyncResponse {
 
 export const calendarApi = {
   sync: (daysAhead: number = 30) =>
-    api.post<CalendarSyncResponse>('/calendar/sync', {}, { params: { daysAhead } }),
+    api.post<CalendarSyncResponse>('/calendar/sync', {}, { daysAhead }),
 };

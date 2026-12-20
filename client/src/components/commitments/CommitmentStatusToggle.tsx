@@ -1,5 +1,5 @@
 import { Select } from '@/components/ui/Select'
-import { commitmentStatusLabels } from '@/lib/constants'
+import { commitmentStatusLabels, labelOptions } from '@/lib/constants'
 import type { CommitmentStatus } from '@/types/commitment'
 
 interface CommitmentStatusToggleProps {
@@ -8,13 +8,13 @@ interface CommitmentStatusToggleProps {
   disabled?: boolean
 }
 
-const options = Object.entries(commitmentStatusLabels).map(([value, label]) => ({ value, label }))
+const options = labelOptions(commitmentStatusLabels)
 
 export function CommitmentStatusToggle({ status, onChange, disabled }: CommitmentStatusToggleProps) {
   return (
     <Select
       value={status}
-      onChange={(v) => onChange(v as CommitmentStatus)}
+      onChange={onChange}
       options={options}
       className={disabled ? 'opacity-50 pointer-events-none' : ''}
     />

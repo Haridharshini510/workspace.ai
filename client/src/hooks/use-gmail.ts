@@ -1,11 +1,12 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { apiErrorMessage } from '@/api/client';
 import { gmailApi } from '@/api/gmail';
-import { queryClient } from '@/lib/query-client';
 import { queryKeys } from '@/lib/constants';
 import { useToast } from '@/components/ui/ToastProvider';
 
 export function useGmailSync() {
-  const { showToast } = useToast();
+  const { addToast } = useToast();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: gmailApi.sync,
@@ -14,17 +15,14 @@ export function useGmailSync() {
       const commitmentsMsg = data.commitmentsGenerated > 0
         ? `, ${data.commitmentsGenerated} commitments generated`
         : '';
-      showToast(
-        `Gmail synced! ${itemsMsg}${commitmentsMsg}`,
-        'success'
-      );
-      // Invalidate workspace items to show new data
+      addToast(`Gmail synced. ${itemsMsg}${commitmentsMsg}`, 'success');
+      // Refresh every list the sync can touch
       queryClient.invalidateQueries({ queryKey: queryKeys.workspaceItems.all });
       queryClient.invalidateQueries({ queryKey: queryKeys.commitments.all });
       queryClient.invalidateQueries({ queryKey: queryKeys.timeline.all });
     },
-    onError: (error: any) => {
-      showToast(error.error || 'Failed to sync Gmail', 'error');
+    onError: (error) => {
+      addToast(apiErrorMessage(error, 'Failed to sync Gmail'), 'error');
     },
   });
 }

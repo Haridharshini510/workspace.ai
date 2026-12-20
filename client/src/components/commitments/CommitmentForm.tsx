@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { Select } from '@/components/ui/Select'
 import { Button } from '@/components/ui/Button'
-import { commitmentStatusLabels, priorityLabels } from '@/lib/constants'
+import { commitmentStatusLabels, labelOptions, priorityLabels } from '@/lib/constants'
 import type { Commitment, CreateCommitmentPayload } from '@/types/commitment'
 
 interface CommitmentFormProps {
@@ -14,8 +14,8 @@ interface CommitmentFormProps {
   isPending?: boolean
 }
 
-const statusOptions = Object.entries(commitmentStatusLabels).map(([value, label]) => ({ value, label }))
-const priorityOptions = Object.entries(priorityLabels).map(([value, label]) => ({ value, label }))
+const statusOptions = labelOptions(commitmentStatusLabels)
+const priorityOptions = labelOptions(priorityLabels)
 
 export function CommitmentForm({ initial, workspaceItemId, onSubmit, onCancel, isPending }: CommitmentFormProps) {
   const [title, setTitle] = useState(initial?.title ?? '')

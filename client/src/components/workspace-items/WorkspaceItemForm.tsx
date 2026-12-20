@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
 import { Select } from '@/components/ui/Select'
 import { Button } from '@/components/ui/Button'
-import { itemTypeLabels, itemStatusLabels, priorityLabels } from '@/lib/constants'
+import { itemTypeLabels, itemStatusLabels, labelOptions, priorityLabels } from '@/lib/constants'
 import type { WorkspaceItem, CreateWorkspaceItemPayload } from '@/types/workspace-item'
 
 interface WorkspaceItemFormProps {
@@ -13,9 +13,9 @@ interface WorkspaceItemFormProps {
   isPending?: boolean
 }
 
-const typeOptions = Object.entries(itemTypeLabels).map(([value, label]) => ({ value, label }))
-const statusOptions = Object.entries(itemStatusLabels).map(([value, label]) => ({ value, label }))
-const priorityOptions = Object.entries(priorityLabels).map(([value, label]) => ({ value, label }))
+const typeOptions = labelOptions(itemTypeLabels)
+const statusOptions = labelOptions(itemStatusLabels)
+const priorityOptions = labelOptions(priorityLabels)
 
 export function WorkspaceItemForm({ initial, onSubmit, onCancel, isPending }: WorkspaceItemFormProps) {
   const [title, setTitle] = useState(initial?.title ?? '')
