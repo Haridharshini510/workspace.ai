@@ -1,4 +1,4 @@
-##workspace.ai
+# workspace.ai
 
 Your inbox and calendar, reduced to what actually needs you.
 
