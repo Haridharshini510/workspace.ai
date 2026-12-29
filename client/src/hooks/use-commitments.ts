@@ -43,6 +43,7 @@ export function useUpdateCommitment() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.commitments.all })
       qc.invalidateQueries({ queryKey: queryKeys.timeline.all })
+      qc.invalidateQueries({ queryKey: queryKeys.workspaceItems.all })
       addToast('Commitment updated', 'success')
     },
     onError: () => addToast('Failed to update commitment', 'error'),
@@ -57,6 +58,7 @@ export function useDeleteCommitment() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.commitments.all })
       qc.invalidateQueries({ queryKey: queryKeys.timeline.all })
+      qc.invalidateQueries({ queryKey: queryKeys.workspaceItems.all })
       addToast('Commitment deleted', 'success')
     },
     onError: () => addToast('Failed to delete commitment', 'error'),

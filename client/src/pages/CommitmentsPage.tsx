@@ -1,3 +1,4 @@
+import '@/components/commitments/commitments.css'
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { useCommitments, useCreateCommitment, useUpdateCommitment, useDeleteCommitment } from '@/hooks/use-commitments'
@@ -13,6 +14,7 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import type { Commitment, CreateCommitmentPayload, CommitmentStatus } from '@/types/commitment'
 
 export default function CommitmentsPage() {
+  const [sort, setSort] = useState('deadline')
   const [filters, setFilters] = useState<Record<string, string>>({})
   const { data: commitments, isLoading, isError, refetch } = useCommitments(filters)
 
@@ -43,15 +45,22 @@ export default function CommitmentsPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="font-satoshi text-xl font-semibold text-neutral-950 dark:text-neutral-50">Commitments</h2>
+    <div className="cm">
+      <div className="cm-header">
+        <h1>Commitments</h1>
         <Button onClick={() => setFormOpen(true)}>
           <Plus className="h-4 w-4" /> New Commitment
         </Button>
       </div>
 
-      <CommitmentFilters filters={filters} onChange={setFilters} />
+      <div className="cm-filters">
+        <CommitmentFilters filters={filters} onChange={setFilters} />
+        {Object.keys(filters).length > 0 && <button onClick={() => setFilters({})}>Clear filters</button>}
+        <select className="cm-sort" aria-label="Sort within groups" value={sort} onChange={event => setSort(event.target.value)}>
+          <option value="deadline">Sort by deadline</option>
+          <option value="priority">Sort by priority</option>
+        </select>
+      </div>
 
       {isLoading && <LoadingSpinner />}
       {isError && <ErrorMessage message="Failed to load commitments." onRetry={() => refetch()} />}
@@ -59,6 +68,8 @@ export default function CommitmentsPage() {
       {commitments && commitments.length > 0 && (
         <CommitmentList
           commitments={commitments}
+          sort={sort}
+          filteredStatus={filters.status}
           onEdit={setEditing}
           onDelete={setDeleting}
           onStatusChange={handleStatusChange}
@@ -67,7 +78,7 @@ export default function CommitmentsPage() {
       )}
 
       <Dialog open={formOpen} onClose={() => setFormOpen(false)} title="New Commitment">
-        <CommitmentForm onSubmit={handleCreate} onCancel={() => setFormOpen(false)} isPending={createMutation.isPending} />
+        {formOpen && <CommitmentForm onSubmit={handleCreate} onCancel={() => setFormOpen(false)} isPending={createMutation.isPending} />}
       </Dialog>
 
       <Dialog open={!!editing} onClose={() => setEditing(null)} title="Edit Commitment">

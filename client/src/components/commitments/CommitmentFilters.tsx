@@ -22,8 +22,8 @@ export function CommitmentFilters({ filters, onChange }: CommitmentFiltersProps)
 
   return (
     <div className="flex flex-wrap gap-2">
-      <Select value={filters.status ?? ''} onChange={(v) => update('status', v)} options={statusOptions} />
-      <Select value={filters.priority ?? ''} onChange={(v) => update('priority', v)} options={priorityOptions} />
+      <label><span className="sr-only">Filter by status</span><Select value={filters.status ?? ''} onChange={(v) => update('status', v)} options={statusOptions} /></label>
+      <label><span className="sr-only">Filter by priority</span><Select value={filters.priority ?? ''} onChange={(v) => update('priority', v)} options={priorityOptions} /></label>
     </div>
   )
 }

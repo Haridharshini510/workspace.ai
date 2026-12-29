@@ -1,41 +1,51 @@
-import { Outlet } from 'react-router-dom'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, Outlet } from 'react-router-dom'
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { TabNav } from './TabNav'
 import { ThemeToggle } from './ThemeToggle'
 import { UserMenu } from './UserMenu'
 import logoImg from '@/assets/logo.png'
+import './workspace.css'
+
+const sidebarKey = 'workspace.sidebar.collapsed'
 
 export function AppLayout() {
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(sidebarKey) === 'true')
+  const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose
+  const toggleLabel = collapsed ? 'Expand sidebar' : 'Collapse sidebar'
+
   return (
-    <div className="min-h-screen bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50">
-      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur-xl dark:bg-neutral-950/90">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <Link to="/">
-            <img
-              src={logoImg}
-              alt="Workspace.ai"
-              className="h-20 w-auto dark:invert"
-            />
+    <div className="workspace" data-collapsed={collapsed}>
+      <header className="ws-rail">
+        <div className="ws-header">
+          <Link to="/" className="ws-brand" aria-label="workspace.ai home">
+            <span><img src={logoImg} alt="" className="dark:invert" /></span>
+            <strong>workspace.ai</strong>
           </Link>
-
-          <div className="hidden sm:block">
-            <TabNav />
-          </div>
-
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            <UserMenu />
-          </div>
+          <button
+            type="button"
+            className="ws-toggle"
+            title={toggleLabel}
+            aria-label={toggleLabel}
+            aria-expanded={!collapsed}
+            aria-controls="workspace-nav"
+            onClick={() => {
+              setCollapsed(!collapsed)
+              localStorage.setItem(sidebarKey, String(!collapsed))
+            }}
+          >
+            <ToggleIcon size={17} aria-hidden="true" />
+          </button>
+        </div>
+        <TabNav />
+        <div className="ws-account">
+          <UserMenu />
+          <ThemeToggle />
         </div>
       </header>
-
-      <main className="mx-auto max-w-5xl px-4 py-6 pb-20 sm:pb-6">
+      <main className="ws-content">
         <Outlet />
       </main>
-
-      <nav className="fixed bottom-0 left-0 right-0 z-10 border-t border-neutral-200 bg-white/90 backdrop-blur-xl sm:hidden dark:border-neutral-800 dark:bg-neutral-950/90">
-        <TabNav />
-      </nav>
     </div>
   )
 }

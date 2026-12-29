@@ -1,53 +1,25 @@
-import { TrendingUp, Zap, Calendar } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { features, longCopy } from '@/lib/landing-content'
+import { SectionHeading } from './SectionHeading'
+import { PixelGlyph } from './PixelGlyph'
 
-interface Feature {
-  title: string
-  description: string
-  icon: LucideIcon
-}
-
-const features: Feature[] = [
-  {
-    title: 'Smart Prioritization',
-    description: 'AI-driven priority scoring that adapts to deadlines and item importance.',
-    icon: TrendingUp,
-  },
-  {
-    title: 'Commitment Generation',
-    description: 'One click turns opportunities into trackable commitments with auto-generated details.',
-    icon: Zap,
-  },
-  {
-    title: 'Unified Timeline',
-    description: 'See commitments and workspace items together, categorized by urgency and status.',
-    icon: Calendar,
-  },
-]
-
+/** Four feature cards: a grey tile with a white card inset, each with its own
+ *  pixel glyph shape and colour. */
 export function FeaturesSection() {
   return (
-    <section id="features" className="px-4 py-20 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <h3 className="text-center text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-          Everything You Need to Stay on Track
-        </h3>
+    <section id="features" className="sec">
+      <div className="wrap">
+        <SectionHeading eyebrow={features.eyebrow} title={features.title} subtitle={longCopy.features.subtitle} />
 
-        <div className="mt-14 grid gap-8 sm:grid-cols-3">
-          {features.map(({ title, description, icon: Icon }) => (
-            <div
-              key={title}
-              className="rounded-lg border border-gray-200 p-6 transition-shadow hover:shadow-md dark:border-gray-700 dark:bg-gray-800/50"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900/50">
-                <Icon className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
-              </div>
-              <h4 className="mt-4 text-lg font-semibold text-gray-900 dark:text-gray-100">
-                {title}
-              </h4>
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                {description}
-              </p>
+        <div className="feat-row">
+          {features.cards.map((card, i) => (
+            <div key={card.title} className="feat-tile rv" style={{ '--d': `${i * 80}ms` } as CSSProperties}>
+              <article className="feat-card">
+                <PixelGlyph shape={card.shape} tone={card.tone} size={32} />
+                <h3 className="feat-title">{card.title}</h3>
+                <p className="feat-body">{longCopy.features.cards[i]}</p>
+                <p className="feat-kick">{longCopy.features.kickers[i]}</p>
+              </article>
             </div>
           ))}
         </div>

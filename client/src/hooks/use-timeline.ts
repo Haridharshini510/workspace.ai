@@ -10,8 +10,9 @@ export function useTimeline(sortBy?: TimelineSortBy, page?: number) {
   })
 }
 
-export function useTimelineCategory(category: TimelineCategory, sortBy?: TimelineSortBy, page?: number) {
+export function useTimelineCategory(category: TimelineCategory, sortBy?: TimelineSortBy, page?: number, enabled = true) {
   return useQuery({
+    enabled,
     queryKey: queryKeys.timeline.category(category, sortBy, page),
     queryFn: () => fetchTimelineCategory({ category, sortBy, page }),
   })

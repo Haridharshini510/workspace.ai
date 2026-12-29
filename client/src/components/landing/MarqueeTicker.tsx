@@ -1,25 +1,40 @@
-const items = [
-  '/INFORMATION',
-  '/OPPORTUNITIES',
-  '/EVENTS',
-  '/COMMITMENTS',
-  '/TIMELINE',
-  '/AI-POWERED',
-]
+import {
+  AlarmClock, BriefcaseBusiness, CalendarDays, CodeXml,
+  FileText, GraduationCap, MailCheck, Megaphone, type LucideIcon,
+} from 'lucide-react'
+import { categoryStrip } from '@/lib/landing-content'
+
+const icons: Record<typeof categoryStrip.labels[number], LucideIcon> = {
+  Internships: BriefcaseBusiness,
+  Hackathons: CodeXml,
+  Deadlines: AlarmClock,
+  Applications: FileText,
+  Events: CalendarDays,
+  'Follow-ups': MailCheck,
+  Scholarships: GraduationCap,
+  Announcements: Megaphone,
+}
 
 export function MarqueeTicker() {
-  const content = items.join('   ·   ')
+  const categories = categoryStrip.labels.map(label => {
+    const Icon = icons[label]
+    return (
+      <li key={label}>
+        <Icon size={21} strokeWidth={1.75} aria-hidden="true" />
+        {label}
+      </li>
+    )
+  })
 
   return (
-    <div className="overflow-hidden bg-gray-900 py-3 dark:bg-black">
-      <div className="animate-marquee flex whitespace-nowrap hover:[animation-play-state:paused]">
-        <span className="mx-8 text-sm font-medium tracking-widest text-gray-300">
-          {content}
-        </span>
-        <span className="mx-8 text-sm font-medium tracking-widest text-gray-300">
-          {content}
-        </span>
+    <section className="strip" aria-labelledby="category-caption">
+      <p id="category-caption" className="strip-caption rv">{categoryStrip.caption}</p>
+      <div className="category-window">
+        <div className="marquee">
+          <ul>{categories}</ul>
+          <ul aria-hidden="true">{categories}</ul>
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

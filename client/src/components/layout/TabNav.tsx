@@ -1,34 +1,28 @@
-import { NavLink } from 'react-router-dom'
-import { Info, CheckSquare, Compass, Clock } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { House, Inbox, SquareCheck, Compass, Clock3 } from 'lucide-react'
 import { routes } from '@/lib/constants'
 
 const tabs = [
-  { to: routes.info, label: 'Info', icon: Info },
-  { to: routes.commitments, label: 'Commitments', icon: CheckSquare },
+  { to: routes.overview, label: 'Overview', icon: House },
+  { to: routes.info, label: 'Inbox', icon: Inbox },
+  { to: routes.commitments, label: 'Commitments', icon: SquareCheck },
   { to: routes.opportunities, label: 'Opportunities', icon: Compass },
-  { to: routes.timeline, label: 'Timeline', icon: Clock },
+  { to: routes.timeline, label: 'Timeline', icon: Clock3 },
 ] as const
 
 export function TabNav() {
+  const { pathname } = useLocation()
   return (
-    <nav className="flex justify-around sm:justify-center sm:gap-1">
-      {tabs.map(({ to, label, icon: Icon }) => (
-        <NavLink
-          key={to}
-          to={to}
-          end={to === '/app'}
-          className={({ isActive }) =>
-            `flex items-center gap-2 border-b-2 px-4 py-2 font-satoshi text-sm font-medium transition-colors ${
-              isActive
-                ? 'border-neutral-950 text-neutral-950 dark:border-neutral-50 dark:text-neutral-50'
-                : 'border-transparent text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-50'
-            }`
-          }
-        >
-          <Icon className="h-4 w-4" />
-          <span className="hidden sm:inline">{label}</span>
-        </NavLink>
-      ))}
+    <nav className="ws-nav" id="workspace-nav" aria-label="Workspace">
+      {tabs.map(({ to, label, icon: Icon }) => {
+        const active = pathname === to || (to === routes.info && pathname.startsWith('/app/items/'))
+        return (
+          <Link key={to} to={to} title={label} aria-label={label} aria-current={active ? 'page' : undefined}>
+            <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+            <span>{label}</span>
+          </Link>
+        )
+      })}
     </nav>
   )
 }

@@ -1,0 +1,61 @@
+.ov header {
+  background: linear-gradient(95deg, var(--ws-surface) 10%, transparent 150%), url('/verseo/sky2.webp') center 58% / cover;
+  padding: 34px 24px;
+  border-radius: 16px;
+}
+.dark .ov header { background-image: linear-gradient(95deg, #121315 15%, #12131566), url('/verseo/sky2.webp') }
+.ov header p { color: var(--ws-muted); font-size: 14px; margin-bottom: 6px }
+.ov h1 { font-size: clamp(26px, 3vw, 38px); line-height: 1.2; letter-spacing: -.045em; font-weight: 550; overflow-wrap: anywhere }
+.ov-columns { display: grid; grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); margin-top: 36px; gap: clamp(40px, 5vw, 80px); align-items: start }
+.ov section + section { margin-top: 34px }
+.ov h2, .ov-more { display: flex; align-items: center; gap: 9px }
+.ov h2 { font-size: 17px; font-weight: 600; letter-spacing: -.035em; margin-bottom: 12px }
+.ov h2 svg, .ov-more, .ov button { color: var(--ws-accent) }
+.ov section p { color: var(--ws-muted); font-size: 14px; padding: 16px 0; border-top: 1px solid var(--ws-line) }
+.ov-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; padding: 14px 0; border-top: 1px solid var(--ws-line) }
+.ov-row:hover { background: var(--ws-hover) }
+.ov-row span { overflow-wrap: anywhere }
+.ov-row small, .ov-row time, .ov-row svg { color: var(--ws-muted); font-size: 12px; font-weight: 400 }
+.ov-row small { display: block; margin-top: 3px }
+.ov-row time { white-space: nowrap; text-align: right }
+.ov-row time span { display: block; font-weight: 500 }
+.ov-row .ov-late { color: #b73c31 }
+.dark .ov-late { color: #ffa499 }
+.ov-more { width: fit-content; margin-top: 12px; font-size: 13px; font-weight: 500 }
+.ov-more:hover, .ov button { cursor: pointer; text-decoration: underline }
+.ov-count { color: var(--ws-muted); font-size: 13px; font-weight: 400; letter-spacing: 0 }
+.ov-feed h2 { font-size: 14px; line-height: 25px; font-weight: 500; color: var(--ws-muted); letter-spacing: -.015em }
+.ov .ov-feed p { border-top: 0 }
+.ov-recent {
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  margin-inline: -8px;
+  padding: 11px 8px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ov-recent:hover, .ov-recent:focus-visible { background: color-mix(in srgb, var(--ws-hover) 55%, transparent) }
+.ov-source {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  margin-top: 1px;
+  background: var(--ws-side);
+  color: var(--ws-muted);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ov-recent > span:last-child { min-width: 0 }
+.ov-recent small { display: flex; align-items: baseline; gap: 5px }
+.ov-recent small span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.ov-recent time::before { content: '\00b7'; margin-right: 5px }
+.ov-feed .ov-more { margin-left: 35px; color: var(--ws-muted) }
+.ov-feed .ov-more:hover { color: var(--ws-accent) }
+@media (max-width: 1023px) {
+  .ov-columns { grid-template-columns: minmax(0, 1fr); margin-top: 24px }
+  .ov header { padding: 24px 12px }
+}

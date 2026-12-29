@@ -41,7 +41,7 @@ export function useCreateWorkspaceItem() {
   })
 }
 
-export function useUpdateWorkspaceItem() {
+export function useUpdateWorkspaceItem({ notify = true } = {}) {
   const qc = useQueryClient()
   const { addToast } = useToast()
   return useMutation({
@@ -49,7 +49,9 @@ export function useUpdateWorkspaceItem() {
       updateWorkspaceItem(id, payload),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: queryKeys.workspaceItems.all })
-      addToast('Item updated', 'success')
+      qc.invalidateQueries({ queryKey: queryKeys.commitments.all })
+      qc.invalidateQueries({ queryKey: queryKeys.timeline.all })
+      if (notify) addToast('Item updated', 'success')
     },
     onError: () => addToast('Failed to update item', 'error'),
   })
@@ -91,11 +93,11 @@ export function useGenerateCommitment() {
   const { addToast } = useToast()
   return useMutation({
     mutationFn: (id: string) => generateItemCommitment(id),
-    onSuccess: () => {
+    onSuccess: (result) => {
       qc.invalidateQueries({ queryKey: queryKeys.commitments.all })
       qc.invalidateQueries({ queryKey: queryKeys.workspaceItems.all })
       qc.invalidateQueries({ queryKey: queryKeys.timeline.all })
-      addToast('Commitment generated', 'success')
+      if (result.outcome === 'created') addToast('Commitment generated', 'success')
     },
     onError: () => addToast('Failed to generate commitment', 'error'),
   })

@@ -1,0 +1,47 @@
+@font-face {
+  font-family: 'Landing Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Landing Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jbmono-400.woff2') format('woff2');
+}
+
+/* Design tokens for the landing page.
+   Colours, radii and type sizes are declared once here and consumed either as
+   Tailwind utilities (bg-page, text-ink, border-line, text-accent) or as the
+   CSS custom properties below. */
+
+.lp {
+  --font-sans: 'Landing Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-ink: #181818;
+  --color-page: #f9f9f9;
+  --color-tile: #f6f6f6;
+  --color-line: #ededed;
+  --color-muted: #686868;
+  --color-faint: #858585;
+  --color-accent: #aeabff;
+  --color-accent-2: #aee5a5;
+  --color-accent-3: #fed974;
+}
+
+.lp {
+  /* page frame: the two hairlines that run the full height of the page */
+  --frame-inset: 11px;
+  /* content column: 1200px wide, 40px in from a 1280 viewport */
+  --container: 1200px;
+  --radius-card: 12px;
+  --radius-tile: 16px;
+  --radius-btn: 4px;
+  /* grid wash used behind the hero, the closing CTA and the footer */
+  --grid-cell-x: 120px;
+  --grid-cell-y: 120px;
+  --grid-line: rgba(24, 24, 24, 0.055);
+}

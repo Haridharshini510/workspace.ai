@@ -1,41 +1,39 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 
 export default function AuthCallbackPage() {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, logout } = useAuth();
   const [searchParams] = useSearchParams();
 
+  const pending = useRef<Promise<void> | null>(null);
+
   useEffect(() => {
-    const handleCallback = async () => {
-      const token = searchParams.get('token');
-      const error = searchParams.get('error');
+    const token = searchParams.get('token');
+    const error = searchParams.get('error');
+    if (!token || error) {
+      const reason = error === 'server_error' ? 'server_error' : 'auth_failed';
+      navigate('/login?error=' + reason, { replace: true });
+      return;
+    }
 
-      if (error) {
-        // Redirect to login with error
-        navigate(`/login?error=${error}`);
-        return;
-      }
-
-      if (token) {
-        try {
-          // Login with token (stores in localStorage and fetches user)
-          await login(token);
-          // Redirect to app
-          navigate('/app');
-        } catch (err) {
-          console.error('Login failed:', err);
-          navigate('/login?error=auth_failed');
-        }
-      } else {
-        // No token, redirect to login
-        navigate('/login');
-      }
-    };
-
-    handleCallback();
-  }, [searchParams, login, navigate]);
+    // Remove the callback query immediately and share one check across effect replays.
+    window.history.replaceState(window.history.state, '', window.location.pathname);
+    pending.current ??= login(token);
+    let active = true;
+    pending.current.then(
+      () => {
+        if (active) navigate('/app', { replace: true });
+      },
+      () => {
+        if (!active) return;
+        logout();
+        navigate('/login?error=auth_failed', { replace: true });
+      },
+    );
+    return () => { active = false; };
+  }, [searchParams, login, logout, navigate]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950">

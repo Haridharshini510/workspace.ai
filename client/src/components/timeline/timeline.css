@@ -1,0 +1,56 @@
+.tl { color: var(--ws-ink); padding-bottom: 36px; font-size: 14px }
+.tl-header, .tl-meta, .tl-section summary, .tl-meta span { display: flex; align-items: center; gap: 7px }
+.tl-header { flex-wrap: wrap; justify-content: space-between; gap: 12px }
+.tl-header h1 { font-weight: 600; font-size: 28px; letter-spacing: -.045em }
+.tl-header button { border-radius: 9px }
+.tl-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0 12px }
+.tl-summary div { background: var(--ws-side); padding: 14px 18px; border-radius: 12px; color: var(--ws-muted); font-size: 13px }
+.tl-summary strong { display: block; font-size: 22px; font-weight: 600; color: var(--ws-ink); letter-spacing: -.035em }
+.tl [data-category=overdue] { --tone: #b43636 }
+.tl [data-category=completed] { --tone: #23734f }
+.dark .tl [data-category=overdue] { --tone: #ffa39b }
+.dark .tl [data-category=completed] { --tone: #81d7af }
+.tl-summary :is([data-category=overdue],[data-category=completed]) {
+  background: color-mix(in srgb, var(--tone) 7%, var(--ws-surface));
+}
+.tl-summary [data-category] strong, .tl-section h2 { color: var(--tone, var(--ws-ink)) }
+.tl-section { padding: 6px 0 12px }
+.tl-section + .tl-section { border-top: 1px solid var(--ws-line) }
+.tl-section summary { padding: 16px 0; cursor: pointer }
+.tl-section summary::-webkit-details-marker { display: none }
+.tl-section summary svg { color: var(--ws-muted) }
+.tl-section:not([open]) summary svg { transform: rotate(-90deg) }
+.tl-section h2 { font-size: 17px; font-weight: 600; letter-spacing: -.03em }
+.tl-empty { color: var(--ws-muted); padding: 0 0 12px 23px }
+.tl-dated { display: grid; grid-template-columns: 82px 10px minmax(0, 1fr); column-gap: 18px }
+.tl-date { text-align: right; padding-top: 6px; color: var(--ws-muted); font-size: 12px }
+.tl-date strong { display: block; color: var(--ws-ink); font-size: 16px; font-weight: 600 }
+.tl-line { grid-column: 2; background: linear-gradient(var(--ws-line), var(--ws-line)) center / 1px 100% no-repeat }
+.tl-line::before { display: block; content: ''; width: 10px; height: 10px; margin-top: 14px; border-radius: 50%; background: var(--tone, #8b9bb0) }
+.tl-dated .tl-card { grid-column: 3 }
+.tl-card { position: relative; margin-bottom: 16px; border: 1px solid var(--ws-line); border-radius: 12px; background: var(--ws-surface) }
+.tl-card:hover { border-color: color-mix(in srgb, var(--ws-muted) 35%, var(--ws-line)); box-shadow: 0 2px 6px #00000008 }
+.tl-card a { display: block; padding: 15px 18px; border-radius: inherit; overflow-wrap: anywhere }
+.tl-card h3 { margin: 7px 0 4px; font-weight: 600; font-size: 16px; letter-spacing: -.02em }
+.tl-card p { color: var(--ws-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-bottom: 12px }
+.tl-meta { font-size: 12px; color: var(--ws-muted); flex-wrap: wrap }
+.tl-meta:first-child { padding-right: 31px }
+.tl-meta time, .tl-meta span + span { border-left: 1px solid var(--ws-line); padding-left: 10px; margin-left: 3px }
+.tl-meta [data-level]::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #7895ba }
+.tl-meta [data-level=urgent]::before { background: #d64747 }
+.tl-meta [data-level=high]::before { background: #db852b }
+.tl-meta [data-level=low]::before { background: #86a28e }
+.tl-card button { position: absolute; top: 3px; right: 4px; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--ws-muted); cursor: pointer }
+.tl-card button:hover { background: var(--ws-hover) }
+@media (max-width: 640px) {
+  .tl-header h1 { font-size: 23px }
+  .tl-summary { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 18px }
+  .tl-summary div { padding: 10px 14px }
+  .tl-dated { grid-template-columns: 10px minmax(0, 1fr); column-gap: 10px }
+  .tl-date { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 0 0 8px }
+  .tl-date strong { font-size: 14px }
+  .tl-line { grid-column: 1 }
+  .tl-dated .tl-card { grid-column: 2 }
+  .tl-card a { padding: 14px }
+  .tl-card button { width: 44px; height: 44px; top: 0; right: 0 }
+}

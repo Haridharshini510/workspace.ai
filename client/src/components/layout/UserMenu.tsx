@@ -34,12 +34,17 @@ export function UserMenu() {
   if (!user) return null;
 
   return (
-    <div className="relative" ref={menuRef}>
+    <div className="relative" ref={menuRef} onKeyDown={event => {
+      if (event.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+        menuRef.current?.querySelector('button')?.focus();
+      }
+    }}>
       {/* User Avatar Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 rounded-full hover:opacity-80 transition-opacity"
-        aria-label="User menu"
+        aria-label="User menu" aria-expanded={isOpen}
       >
         {user.picture ? (
           <img
@@ -52,11 +57,12 @@ export function UserMenu() {
             {user.name.charAt(0).toUpperCase()}
           </div>
         )}
+        <span className="ws-name">{user.name}</span>
       </button>
 
       {/* Dropdown Menu */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-neutral-900 rounded-lg shadow-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
+        <div className="ws-profile absolute w-64 bg-white dark:bg-neutral-900 rounded-lg shadow-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden">
           {/* User Info */}
           <div className="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800">
             <div className="flex items-center gap-3">

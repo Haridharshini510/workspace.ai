@@ -1,23 +1,58 @@
-import { Link } from 'react-router-dom'
+import { landingSections } from '@/lib/landing-config'
+import type { CSSProperties } from 'react'
+import { hero, heroGlyphs, longCopy } from '@/lib/landing-content'
+import { WorkspacePreview } from './WorkspacePreview'
+import { LandingButton } from './LandingButton'
+import { PixelGlyph } from './PixelGlyph'
+
 
 export function HeroSection() {
   return (
-    <section className="flex min-h-screen flex-col items-center justify-center px-4 sm:px-6">
-      <h1 className="animate-hero-reveal w-full text-center font-satoshi text-[clamp(3.5rem,13.5vw,15rem)] font-black leading-[0.9] tracking-[-0.04em] text-neutral-950 dark:text-neutral-50">
-        workspace.ai
-      </h1>
+    <section id="top" className="hero">
+      <div className="hero-stars" aria-hidden="true" />
+      <div className="hero-wash grid-wash" aria-hidden="true" />
+      <div className="hero-glyphs" aria-hidden="true">
+        {heroGlyphs.map((g, i) => (
+          <PixelGlyph
+            key={i}
+            className="glyph"
+            shape={g.shape}
+            tone={g.tone}
+            size={g.size}
+            style={{ left: `${g.x * 100}%`, top: `${g.y * 100}%`, opacity: i < 3 ? 0.04 : 0.45 } as CSSProperties}
+          />
+        ))}
+      </div>
 
-      <p className="animate-hero-tagline mt-15 max-w-xl text-center font-newsreader text-xl leading-relaxed text-neutral-500 dark:text-neutral-400">
-        Everything that matters, in one place.
-      </p>
+      <div className="wrap hero-inner">
+        <p className="eyebrow rv">
+          <span>[</span>
+          <span>{hero.eyebrow}</span>
+          <span>]</span>
+        </p>
 
-      <div className="animate-hero-cta mt-5">
-        <Link
-          to="/app"
-          className="inline-block rounded-full bg-neutral-950 px-8 py-3 font-satoshi text-sm font-medium text-white transition-colors hover:bg-neutral-800 dark:bg-neutral-50 dark:text-neutral-950 dark:hover:bg-neutral-200"
-        >
-          Get started
-        </Link>
+        <h1 className="h1 rv" style={{ '--d': '0ms' } as CSSProperties}>
+          {hero.title.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </h1>
+
+        <p className="hero-sub rv" style={{ '--d': '100ms' } as CSSProperties}>
+          {longCopy.hero}
+        </p>
+
+        <div className="hero-btns rv" style={{ '--d': '200ms' } as CSSProperties}>
+          <LandingButton href="/app">{hero.primary}</LandingButton>
+          {landingSections.howItWorks && (
+            <LandingButton variant="secondary" href="#how-it-works">
+              {hero.secondary}
+            </LandingButton>
+          )}
+        </div>
+
+        <WorkspacePreview />
       </div>
     </section>
   )

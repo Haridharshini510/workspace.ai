@@ -1,3 +1,4 @@
+import { ItemPicker } from './ItemPicker'
 import { useState } from 'react'
 import { Input } from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Textarea'
@@ -30,7 +31,7 @@ export function CommitmentForm({ initial, workspaceItemId, onSubmit, onCancel, i
     const e: Record<string, string> = {}
     if (!title.trim()) e.title = 'Title is required'
     if (!description.trim()) e.description = 'Description is required'
-    if (!itemId.trim()) e.workspaceItemId = 'Workspace Item ID is required'
+    if (!itemId.trim()) e.workspaceItemId = 'Choose an Inbox item'
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -64,7 +65,8 @@ export function CommitmentForm({ initial, workspaceItemId, onSubmit, onCancel, i
         </div>
       </div>
       <Input id="deadline" label="Deadline" type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
-      <Input id="workspaceItemId" label="Workspace Item ID" value={itemId} onChange={(e) => setItemId(e.target.value)} error={errors.workspaceItemId} />
+      <ItemPicker value={itemId} onChange={id => { setItemId(id); setErrors(prev => ({ ...prev, workspaceItemId: '' })) }} />
+      {errors.workspaceItemId && <p role="alert" className="text-red-600">{errors.workspaceItemId}</p>}
       <div className="flex justify-end gap-2 pt-2">
         <Button type="button" variant="secondary" onClick={onCancel}>Cancel</Button>
         <Button type="submit" disabled={isPending}>{initial ? 'Update' : 'Create'}</Button>

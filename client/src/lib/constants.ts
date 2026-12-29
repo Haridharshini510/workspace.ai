@@ -11,7 +11,7 @@ export const queryKeys = {
     commitments: (id: string) => [...queryKeys.workspaceItems.all, 'commitments', id] as const,
   },
   commitments: {
-    all: ['commitments'] as const,
+    all: ['commitments'] as const,  
     list: (filters?: Record<string, string>) => [...queryKeys.commitments.all, 'list', filters] as const,
     detail: (id: string) => [...queryKeys.commitments.all, 'detail', id] as const,
   },
@@ -25,7 +25,8 @@ export const queryKeys = {
 
 export const routes = {
   landing: '/',
-  info: '/app',
+  overview: '/app',
+  info: '/app/inbox',
   commitments: '/app/commitments',
   opportunities: '/app/opportunities',
   timeline: '/app/timeline',

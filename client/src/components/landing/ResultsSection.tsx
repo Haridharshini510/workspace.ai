@@ -1,37 +1,53 @@
-const stats = [
-  { value: '4', label: 'Item types tracked' },
-  { value: '4', label: 'Commitment statuses' },
-  { value: 'AI', label: 'Actionability built in' },
-  { value: '1', label: 'Unified timeline view' },
-]
+import type { CSSProperties } from 'react'
+import { longCopy, results } from '@/lib/landing-content'
+import { SectionHeading } from './SectionHeading'
+import { PixelGlyph } from './PixelGlyph'
+import { LandingButton } from './LandingButton'
+import logo from '@/assets/logo.png'
+import { routes } from '@/lib/constants'
 
 export function ResultsSection() {
   return (
-    <section id="results" className="px-4 py-20 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <div className="text-center">
-          <h3 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
-            Built for Results
-          </h3>
-          <p className="mt-4 text-gray-500 dark:text-gray-400">
-            A closer look at what Workspace.ai helps you achieve.
-          </p>
-        </div>
+    <section id="results" className="sec">
+      <div className="wrap">
+        <SectionHeading eyebrow={results.eyebrow} title={[results.title]} subtitle={longCopy.results.subtitle} />
 
-        <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-4">
-          {stats.map(({ value, label }) => (
-            <div
-              key={label}
-              className="rounded-lg border border-gray-200 p-6 text-center dark:border-gray-700 dark:bg-gray-800/50"
-            >
-              <span className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">
-                {value}
+        <div className="res-row">
+          <div className="res-left rv">
+            <div className="res-left-card">
+              <span className="res-brand">
+                <span className="brand-mark"><img src={logo} alt="" /></span>
+                workspace.ai
               </span>
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                {label}
-              </p>
+              <div className="res-left-body">
+                <h3>{results.left.title}</h3>
+                <p>{longCopy.results.leftBody}</p>
+                <p className="res-kick">{results.left.kicker}</p>
+                <LandingButton className="btn" href={routes.overview}>
+                  {results.left.cta}
+                </LandingButton>
+              </div>
             </div>
-          ))}
+          </div>
+
+          <div className="res-panel rv" style={{ '--d': '80ms' } as CSSProperties}>
+            <div className="res-head">
+              <PixelGlyph shape="corners" tone="lavender" size={32} />
+              <div>
+                <h3>{results.panel.title}</h3>
+                <p>{results.panel.subtitle}</p>
+              </div>
+            </div>
+            <ul className="timeline-sample">
+              {results.panel.rows.map(row => (
+                <li key={row.group}>
+                  <span>{row.group}</span>
+                  <div><small>{row.kind}</small>{row.title}</div>
+                  <small>{row.date}</small>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

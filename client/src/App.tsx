@@ -9,6 +9,7 @@ import { AppLayout } from '@/components/layout/AppLayout'
 import LandingPage from '@/pages/LandingPage'
 import LoginPage from '@/pages/LoginPage'
 import AuthCallbackPage from '@/pages/AuthCallbackPage'
+import OverviewPage from '@/pages/OverviewPage'
 import InfoPage from '@/pages/InfoPage'
 import CommitmentsPage from '@/pages/CommitmentsPage'
 import OpportunitiesPage from '@/pages/OpportunitiesPage'
@@ -33,6 +34,7 @@ export default function App() {
                   </ProtectedRoute>
                 }
               >
+                <Route path={routes.overview} element={<OverviewPage />} />
                 <Route path={routes.info} element={<InfoPage />} />
                 <Route path={routes.commitments} element={<CommitmentsPage />} />
                 <Route path={routes.opportunities} element={<OpportunitiesPage />} />
