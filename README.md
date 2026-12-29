@@ -1,4 +1,5 @@
-workspace.ai
+##workspace.ai
+
 Your inbox and calendar, reduced to what actually needs you.
 
 Most productivity tools ask you to put things in. This one reads what is already there. Sign in with Google and it pulls your recent Gmail and upcoming calendar events, works out which of them actually matter, and turns them into a single list of items and commitments with priorities and deadlines.
