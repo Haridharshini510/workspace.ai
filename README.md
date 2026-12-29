@@ -32,23 +32,6 @@ Database: MongoDB
 
 External: Google OAuth (gmail.readonly, calendar.readonly), OpenRouter
 
-Running it locally
-Requires Node 20+ and a MongoDB instance.
-
-server/.env:
-
-MONGODB_URI=
-GOOGLE_CLIENT_ID=
-GOOGLE_CLIENT_SECRET=
-BACKEND_URL=http://localhost:5000
-FRONTEND_URL=http://localhost:5173
-JWT_SECRET=
-SESSION_SECRET=
-OPENROUTER_API_KEY=
-cd server && npm install && npm run dev
-cd client && npm install && npm run dev
-The Google OAuth client needs an authorised redirect URI of BACKEND_URL/api/auth/google/callback, with the Gmail and Calendar read scopes enabled on the consent screen.
-
 Security
 Every database query is scoped to the signed-in user
 helmet, rate limiting on the auth and sync routes, and a per-user sync lock with a TTL index so two syncs cannot run at once
